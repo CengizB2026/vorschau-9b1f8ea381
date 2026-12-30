@@ -1,0 +1,92 @@
+/* Talya, Weg zur Anfrage. Gehört zu anfrage.js, wird nach stil.css geladen. */
+.nurlaut{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.anf [hidden],.anf-wahl[hidden]{display:none!important}
+.umfang .pille{text-align:center}.umfang{margin-top:clamp(28px,3vw,40px);max-width:none}.karte .umfang{margin-top:28px}.schichten .umfang{padding-left:36px;margin-top:34px}
+.zwei .reihe{margin-top:28px}.zwei .reihe .pille{margin-top:0}.pille.rand{background:transparent;border-color:#fff;color:#fff}
+@media(hover:hover){.zwei .pille.rand:hover{background:#fff;border-color:#fff;color:var(--rot)}}
+.preise h2+.gross{margin-top:18px}
+
+/* Preiszeilen als Knöpfe */
+.zeile{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;width:100%;min-height:64px;margin-top:12px;padding:12px 18px;border:0;border-radius:8px;font:400 1.0625rem/1.35 Montserrat,Arial,sans-serif;text-align:left;hyphens:none;cursor:pointer;transition:background-color .15s}
+.zeile b{font-weight:700}.zeile span{font-size:.9375rem}.rot .zeile{background:#fff;color:var(--dunkel)}.rot .zeile .i{color:var(--rot)}.weissk .zeile{background:var(--rot);color:#fff}
+@media(hover:hover){.rot .zeile:hover{background:var(--hell)}.weissk .zeile:hover{background:var(--rot2)}}
+.kartenpaar .zeile.gewaehlt{background:var(--gold);color:#1f1f21}.kartenpaar .zeile.gewaehlt .i{color:#1f1f21;stroke-width:3}
+.bento li.gewaehlt .rund{background:var(--gold);color:#1f1f21}.bento li.gewaehlt .rund .i{stroke-width:3}
+@media(max-width:1240px){.zeile{grid-template-columns:auto 1fr}.zeile span{grid-column:2}.zeile .i{grid-row:1/3}}
+
+/* Leiste unten */
+.anf-leiste{background:#fff;border-top:3px solid var(--gold)}
+.anf-leiste .mass,.anf-leiste.drin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.anf-leiste p{max-width:none;line-height:1.35;color:var(--dunkel)}.anf-leiste i{font-style:normal}.anf-leiste small{display:block;font-size:.9375rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anf-leiste .pille{flex:none;min-height:48px;padding:10px 24px}
+#leiste-u{position:fixed;inset:auto 0 0;z-index:15;box-shadow:0 -8px 30px rgba(52,60,90,.14);visibility:hidden;translate:0 110%;transition:translate .25s cubic-bezier(.2,0,0,1),visibility 0s .25s}
+.hat-anfrage:not(.am-formular) #leiste-u{visibility:visible;translate:0 0;transition:translate .25s cubic-bezier(.2,0,0,1)}
+.hat-anfrage{scroll-padding-bottom:96px}.hat-anfrage body{padding-bottom:76px}
+
+/* Fenster */
+html:has(.anf[open]){overflow:hidden}html:has(.anf[open]) body{padding-right:var(--rolle,0)}html:has(.anf[open]) #leiste-u{right:var(--rolle,0)}
+.anf{width:min(800px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - max(24px,9vh) - 24px);margin:max(24px,9vh) auto auto;padding:0;border:0;border-radius:var(--ecke);background:#fff;color:var(--text);box-shadow:0 30px 80px rgba(20,22,34,.4);overflow:hidden}
+.anf[open]{display:flex;flex-direction:column}
+.anf::backdrop{background:rgba(28,28,34,.62)}
+.anf-kopf{flex:none;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:30px 28px 0 40px}
+.anf-kopf h2{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);outline:0}.anf-kopf p{margin-top:6px;font-weight:600;color:var(--rot)}
+.anf-zu{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--hell);color:var(--dunkel);display:grid;place-items:center;cursor:pointer;font-size:1.0625rem}.anf-zu .i{rotate:45deg}
+.anf-teil{display:flex;flex-direction:column;flex:0 1 auto;min-height:0}
+.anf-mitte{overflow-y:auto;overscroll-behavior:contain;padding:20px 40px 28px}
+.anf .nutzen{font-weight:700;color:var(--dunkel);font-size:1.125rem;line-height:1.45}
+.anf-punkte{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;margin-top:20px;line-height:1.45}.anf-punkte li{display:flex;gap:12px}.anf-punkte .i{color:var(--rot);margin-top:.12em}
+.anf-hinweis{margin-top:22px;padding-top:18px;border-top:1px solid #dfe3ec;font-size:.9375rem;line-height:1.5;max-width:none}
+.anf-paar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:22px;background:var(--hell);border-radius:10px}
+.anf-paar button{min-height:46px;padding:6px 10px;border:0;border-radius:7px;background:none;color:var(--dunkel);font:600 1rem/1.25 Montserrat,Arial,sans-serif;cursor:pointer}.anf-paar [aria-pressed=true]{background:var(--dunkel);color:#fff}
+.anf-fuss{flex:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px 16px;padding:18px 40px;border-top:1px solid #dfe3ec}
+.anf-fuss .pille{flex:none}.anf-plus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}#anf-frei{font-size:.9375rem;line-height:1.4;width:min-content;min-width:100%}
+#anf-dazu[aria-disabled=true]{background:var(--gold);border-color:var(--gold);color:#1f1f21;cursor:default;scale:1}
+.anf-text{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--rot);font:600 1rem/1.3 Montserrat,Arial,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
+.anf-leiste.drin{flex:none;padding:10px 40px}
+
+/* Formular im Fenster */
+.anf form{padding:0;gap:0;box-shadow:none;border-radius:0}.anf form .anf-mitte{display:grid;gap:20px;padding-bottom:36px}
+.anf-zwei{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;align-items:start}
+.anf-senden{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}.anf-senden p{flex:1 1 280px;font-size:.9375rem;line-height:1.45}
+.anf-wahl{container-type:inline-size}
+.anf-wahl>p:first-child{font-weight:600;color:var(--dunkel);margin-bottom:10px;max-width:none;text-wrap:balance}
+.anf-wahl ul{display:grid;gap:8px}
+.anf-wahl li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding:10px 12px;border:1px solid var(--hell);border-radius:8px;background:var(--hell);font-size:1rem;line-height:1.35;hyphens:none}
+.anf-wahl li b{font-weight:600;color:var(--dunkel)}
+.anf-wahl li span{grid-area:2/1/3/3;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.anf-wahl li button{grid-area:1/2;margin-block:-11px}
+.anf-wahl li.fort{background:#fff;border:1px dashed #7d7f87}.anf-wahl li.fort b{font-weight:400;color:var(--text)}
+.anf-wahl dl{display:grid;gap:4px;margin-top:14px;padding-inline:13px;font-weight:600;color:var(--dunkel);font-size:1rem;line-height:1.4}
+.anf-wahl dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}.anf-wahl dt{font-weight:600;color:inherit}.anf-wahl dd{margin-left:auto;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.anf-wahl .klein{margin-top:8px;padding-inline:13px;max-width:none;font-size:.9375rem;line-height:1.45;text-wrap:balance}
+.anf-wahl .klein+.klein{margin-top:6px}
+.kontakt h2+p{text-wrap:balance}
+.anf-wahl>.anf-text{margin:8px 13px 0}
+/* Breit genug: eine Zeile je Leistung, Preise und Total enden an derselben Kante */
+@container (min-width:560px){
+.anf-wahl li{grid-template-columns:minmax(0,1fr) auto 100px;align-items:center;gap:0 16px;min-height:48px;padding:1px 16px}
+.anf-wahl li span{grid-area:1/2;text-align:right}.anf-wahl li button{grid-area:1/3;margin:0;justify-self:end}
+.anf-wahl dl{padding-inline:17px 133px}.anf-wahl .klein{padding-inline:17px}.anf-wahl>.anf-text{margin-inline:17px}
+}
+@container (max-width:290px){.anf-wahl dl{padding-inline:0;font-size:.9375rem}.anf-wahl dl div{gap:0 6px}.anf-wahl .klein,.anf-wahl>.anf-text{padding-inline:0;margin-inline:0}}
+@media(max-width:350px){#formular{padding-inline:14px}}
+.lockt{outline:4px solid var(--gold);outline-offset:3px}
+@media(hover:hover){.anf-zu:hover{background:var(--dunkel);color:#fff}.anf-text:hover{text-decoration-thickness:2px}#anf-dazu[aria-disabled=true]:hover{background:var(--gold);border-color:var(--gold);color:#1f1f21}}
+@media(prefers-reduced-motion:no-preference){
+.anf[open]{animation:anf-auf .22s cubic-bezier(.2,0,0,1)}.anf[open]::backdrop{animation:anf-hell .22s ease-out}
+@keyframes anf-auf{from{opacity:0;translate:0 24px}}@keyframes anf-hell{from{opacity:0}}
+}
+
+/* Handy: Fenster kommt von unten, Knöpfe in Daumennähe */
+@media(max-width:700px){
+.anf{width:100%;margin:auto 0 0;max-height:calc(100dvh - 20px);border-radius:18px 18px 0 0}
+.anf-kopf{padding:20px 14px 0 20px}.anf-mitte{padding:14px 20px 20px}.anf-punkte{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px;font-size:1rem}
+.anf .nutzen{font-size:1.0625rem}.anf-hinweis{margin-top:18px;padding-top:16px}
+.anf-fuss{padding:14px 20px;gap:10px;flex-direction:column;align-items:stretch}.anf-plus .pille{flex:1}.anf-fuss .pille{padding-inline:16px;min-height:52px}
+.anf-leiste.drin{padding:10px 20px}.anf-leiste p b,.anf-leiste p span{display:block}.anf-leiste p i,.anf-leiste small{display:none}.anf-leiste .pille{padding-inline:20px}
+.anf-zwei{grid-template-columns:minmax(0,1fr)}.anf form .anf-mitte{gap:18px;padding-bottom:26px}.anf-senden .pille{width:100%}.anf-senden p{flex:none;text-align:center;width:100%}#anf-frei{text-align:center}
+.umfang .pille,.zwei .reihe .pille{width:100%}.schichten .umfang{padding-left:0}
+}
+@media(max-width:350px){.umfang .pille{padding-inline:12px}.zeile{hyphens:manual}.anf-leiste .mass,.anf-leiste.drin{flex-direction:column;align-items:stretch;gap:6px;text-align:center}.anf-leiste p b,.anf-leiste p span,.anf-leiste p i{display:inline}.hat-anfrage body{padding-bottom:104px}.hat-anfrage{scroll-padding-bottom:120px}.anf-plus{gap:14px}.anf-plus .pille{padding-inline:12px}}
+/* Niedriges Bild oder starke Vergrösserung: alles rollt gemeinsam */
+@media(max-height:620px){.anf{overflow-y:auto}.anf-teil{flex:none}.anf-mitte{overflow:visible}}
